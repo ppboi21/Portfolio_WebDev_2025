@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Praveen Panigrahi | Web Developer & Designer</title>
+
+    <link rel='stylesheet' href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel='stylesheet'>
+    
+    <style>
+      html {
+          scroll-behavior: smooth;
+      }
+
+      body {
+          margin: 0;
+          background-color: #fcfcfc;
+          color: #1f2937;
+          font-family: 'Inter', sans-serif;
+          line-height: 1.6;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+      }
+
+      h1, h2, h3, p, a, div, section, header, footer, nav {
+          box-sizing: border-box;
+      }
+      h1, h2, h3, p {
+          margin: 0;
+      }
+      a {
+          text-decoration: none;
+          color: inherit;
+      }
+
+      .wrapper {
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 1rem;
+      }
+      @media (min-width: 640px) {
+         .wrapper { padding: 0 1.5rem; } 
+        }
+      @media (min-width: 1024px) {
+         .wrapper { padding: 0 2rem; }
+         }
+
+      .header {
+          position: sticky;
+          top: 0;
+          z-index: 50;
+          background-color: rgba(252, 252, 252, 0.95);
+          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+          backdrop-filter: blur(4px);
+          -webkit-backdrop-filter: blur(4px);
+      }
+      
+      .header .wrapper {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-top: 1rem;
+          padding-bottom: 1rem;
+      }
+      
+      .logo {
+          font-size: 1.5rem;
+          font-weight: 800;
+          color: #2c9780;
+      }
+      
+      .nav {
+          display: flex;
+          gap: 2rem;
+          align-items: center;
+          font-size: 0.875rem;
+          font-weight: 500;
+      }
+      
+      .nav a {
+          transition: color 0.3s ease;
+      }
+      .nav a:hover {
+          color: #2c9780;
+      }
+      
+      .main { 
+        min-height: 100vh; 
+      }
+      
+      .content {
+          padding: 1rem;
+      }
+      @media (min-width: 640px) {
+         .content { padding: 2.5rem; }
+         }
+
+      @media (min-width: 1024px) {
+         .content { padding: 3rem; }
+         }
+
+      @media (min-width: 1280px) {
+         .content { padding: 4rem; }
+         }
+      
+      .section-pad-lg {
+         padding-top: 3rem; 
+         padding-bottom: 6rem;
+         }
+
+      .section-pad-md {
+         padding-top: 4rem;
+          padding-bottom: 4rem;
+         }
+      
+      .section-heading {
+          font-size: 2.25rem;
+          font-weight: 800;
+          color: #111827;
+          margin-bottom: 3rem;
+      }
+
+      .hero { 
+        position: relative; 
+        overflow: hidden; 
+      }
+      
+      .hero-grid {
+          position: relative;
+          z-index: 10;
+          display: grid;
+          gap: 3rem;
+          align-items: center;
+      }
+      @media (min-width: 1024px) {
+         .hero-grid { grid-template-columns: 1fr 1fr; }
+         }
+
+      .hero-text > *:not(:last-child) {
+         margin-bottom: 1.5rem; 
+        }
+      
+      .hero-title {
+          font-size: 3rem;
+          font-weight: 800;
+          line-height: 1.1;
+          color: #111827;
+      }
+      @media (min-width: 640px) {
+         .hero-title { font-size: 4.5rem; } 
+        }
+
+      .hero-title .highlight {
+         color: #2c9780; 
+        }
+
+      .hero-subtitle {
+          font-size: 1.125rem;
+          color: #4b5563;
+          max-width: 32rem;
+      }
+      
+      .experience-box {
+         margin-top: 2rem; 
+        }
+
+      .experience-num {
+         font-size: 2.25rem;
+        font-weight: 800; 
+        color: #2c9780; 
+        }
+
+      .experience-label {
+          display: block;
+          color: #6b7280;
+          font-size: 0.875rem;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+      }
+
+      .hero-img-box { 
+          display: flex; 
+          justify-content: center; 
+      }
+      @media (min-width: 1024px) {
+         .hero-img-box { justify-content: flex-start; } 
+        }
+
+      .profile-pic-box {
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          background-color: #e5e7eb;
+          border-radius: 15px;
+          aspect-ratio: 1 / 1;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+          transition: box-shadow 0.5s ease-in-out;
+      }
+
+      .profile-pic-box:hover {
+         box-shadow: 0 0 40px rgba(44, 151, 128, 0.5); 
+        }
+      
+      .profile-pic {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.5s ease;
+      }
+      .profile-pic-box:hover .profile-pic { transform: scale(1.05); }
+      
+      .hero-bg-shape {
+          display: none;
+          content: '';
+          position: absolute;
+          z-index: -1;
+          top: 20%; 
+          left: -15%;
+          width: 100%; 
+          height: 80%;
+          background-color: transparent;
+          background-image: linear-gradient(135deg, rgba(14, 74, 66, 0.9) 0%, rgba(14, 74, 66, 0.5) 50%, rgba(14, 74, 66, 0) 100%);
+          transform: rotate(-5deg);
+      }
+      @media (min-width: 1024px) {
+         .hero-bg-shape { display: block; } 
+        }
+
+      .about-grid { 
+        display: grid; 
+        gap: 3rem; 
+      }
+      @media (min-width: 768px) {
+         .about-grid { grid-template-columns: repeat(2, 1fr); } 
+        }
+      
+      .about-text > *:not(:last-child) { margin-bottom: 1.5rem; }
+      .about-p1 { font-size: 1.125rem; color: #4b5563; }
+      .about-p2 { font-size: 1rem; color: #6b7280;}
+      
+      .skills-box > *:not(:last-child) { margin-bottom: 1.5rem; }
+
+      .skill-card {
+          display: flex;
+          align-items: center;
+          padding: 1.25rem;
+          background-color: #fff;
+          border-radius: 0.75rem;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          transition: box-shadow 0.3s ease, transform 0.3s ease;
+      }
+      .skill-card:hover {
+          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+          transform: translateY(-2px);
+      }
+      
+      .skill-card.teal-border {
+         border-left: 4px solid #2c9780; 
+        }
+      .skill-card.red-border {
+         border-left: 4px solid #e75f4d; 
+        }
+      .skill-card.yellow-border {
+         border-left: 4px solid #ffc76d; 
+        }
+      
+      .skill-icon {
+          width: 3rem; 
+          height: 3rem;
+          margin-right: 1.25rem;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 9999px;
+          font-size: 1.25rem;
+      }
+      .skill-icon.teal-bg {
+         background-color: rgba(44, 151, 128, 0.1); color: #2c9780; 
+        }
+
+      .skill-icon.red-bg {
+         background-color: rgba(231, 95, 77, 0.1); color: #e75f4d; 
+        }
+
+      .skill-icon.yellow-bg {
+         background-color: rgba(255, 199, 109, 0.1); color: #ffc76d; 
+        }
+      
+      .skill-title {
+         font-weight: 700; color: #111827; 
+        }
+      .skill-subtitle {
+         font-size: 0.875rem; color: #6b7280; 
+        }
+
+      .projects-grid { 
+        display: grid; 
+        gap: 2rem; 
+      }
+
+      @media (min-width: 768px) {
+         .projects-grid { grid-template-columns: repeat(2, 1fr); } 
+        }
+      
+      .project-card {
+          padding: 1rem;
+          background-color: #ffffff;
+          border-radius: 1rem;
+          border: 1px solid transparent;
+          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          transition: all 0.3s ease;
+      }
+      .project-card:hover {
+          transform: translateY(-4px) scale(1.02);
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+          border-color: #2c9780;
+      }
+      
+      .project-img-box {
+          margin-bottom: 1rem;
+          aspect-ratio: 4 / 3;
+          background-color: #f3f4f6;
+          border-radius: 0.75rem;
+          overflow: hidden;
+      }
+      .project-img {
+         width: 100%; height: 100%; object-fit: cover; 
+        }
+
+      .project-title {
+         font-size: 1.25rem; font-weight: 700; color: #111827; 
+        }
+
+      .project-subtitle {
+         font-size: 0.875rem; font-weight: 500; color: #2c9780; 
+        }
+
+      .footer { 
+        background-color: #111827; 
+        color: #fcfcfc; 
+        padding: 4rem 0; 
+      }
+      
+      .footer-grid { 
+        display: grid; 
+        gap: 3rem; 
+      }
+
+      @media (min-width: 768px) {
+         .footer-grid { grid-template-columns: repeat(3, 1fr); } 
+        }
+      
+      .footer-heading {
+         font-size: 1.875rem;
+        font-weight: 700; 
+        margin-bottom: 1rem; 
+       }
+
+      .footer-subheading {
+         color: #ffc76d; 
+         font-weight: 600; 
+         font-size: 1.125rem;
+         }
+
+      .footer-title {
+         font-size: 1.125rem; 
+         font-weight: 600; 
+         color: #2c9780; 
+         margin-bottom: 1rem; 
+        }
+      
+      .footer-info {
+        font-size: 0.875rem; 
+        }
+
+      .footer-info p:not(:last-child) {
+         margin-bottom: 0.25rem; 
+        }
+      
+      .socials { 
+          display: flex; 
+          gap: 1rem; 
+          margin-top: 0.75rem; 
+          font-size: 1.5rem; 
+      }
+      .socials a {
+         transition: color 0.3s ease; 
+        }
+      .socials a:hover {
+         color: #2c9780; 
+        }
+      
+      .copyright {
+          text-align: center;
+          font-size: 0.75rem;
+          color: #6b7280;
+          margin-top: 3rem;
+          padding-top: 1.5rem;
+          border-top: 1px solid #374151;
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class='header'>
+      <div class='wrapper'>
+        <div class='logo'>PP</div>
+        
+        <nav class='nav'>
+          <a href='#about'>About Me</a>
+          <a href='#projects'>Projects</a>
+          <a href='#contact'>Contact Me</a>
+        </nav>
+
+      </div>
+    </header>
+
+    <div class='main'>
+      <main class='wrapper content'>
+        
+        <section class='hero section-pad-lg'>
+          <div class='hero-bg-shape'></div>
+          <div class='hero-grid'>
+            <div class='hero-img-box'>
+              <div class='profile-pic-box'>
+                <img src="PraveenPhoto.png" alt="A photo of Praveen Panigrahi" class='profile-pic'>
+              </div>
+            </div>
+            <div class='hero-text'>
+              <h1 class='hero-title'>
+                Hey There, I'm <span class='highlight'>PRAVEEN PANIGRAHI</span>
+              </h1>
+              <p class='hero-subtitle'>
+                Web Developer | Photo Editor | Graphic Designer | Video Editor
+              </p>
+              <div class='experience-box'>
+                <span class='experience-label'>First Year Student At</span>
+                <span class='experience-num'>SST</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section id='about' class='section-pad-md'>
+          <h2 class='section-heading'>About Me.</h2>
+          <div class='about-grid'>
+            <div class='about-text'>
+              <p class='about-p1'>
+                As a first-year student pursuing web development, I am captivated by the power of code to create intuitive and beautiful digital experiences. My journey has begun with mastering the core technologies of the web: HTML, CSS, and JavaScript. I enjoy the challenge of solving problems and am currently focused on building responsive, accessible, and visually appealing layouts.
+              </p>
+              <p class='about-p2'>
+                I am a quick learner, always exploring new tools and techniques, and I am excited to apply my growing skills to real-world challenges and collaborate with other passionate developers.
+              </p>
+              <p class='about-p2'>
+                <strong>🎓 Academics:</strong><br>
+                • Currently in my first year of BSc in Computer Science.
+                <br><br>
+                <strong>💻 Technical Skills:</strong><br>
+                • Languages: HTML5, CSS3, JavaScript (ES6)<br>
+                • Tools & Concepts: Git, GitHub, Responsive Design
+                <br><br>
+                <strong>🎨 Creative Skills:</strong> <br>
+                • Software: Adobe Photoshop, Premiere Pro, Blender, Illustrator, After Effects, Lightroom <br>
+                • Skills: Photo Editing, Video Editing, Graphic Design, 3D Modeling 
+              </p>
+            </div>
+
+            <div class='skills-box'>
+              <div class='skill-card teal-border'>
+                <div class='skill-icon teal-bg'><i class='fa-brands fa-html5'></i></div>
+                <div>
+                  <p class='skill-title'>Hyper Text Markup Language</p>
+                  <p class='skill-subtitle'>HTML</p>
+                </div>
+              </div>
+              <div class='skill-card red-border'>
+                <div class='skill-icon red-bg'><i class='fa-brands fa-css3-alt'></i></div>
+                <div>
+                  <p class='skill-title'>Cascading Style Sheets</p>
+                  <p class='skill-subtitle'>CSS</p>
+                </div>
+              </div>
+              <div class='skill-card yellow-border'>
+                <div class='skill-icon yellow-bg'><i class='fa-brands fa-js'></i></div>
+                <div>
+                  <p class='skill-title'>JavaScript</p>
+                  <p class='skill-subtitle'>JS</p>
+                </div>
+              </div>
+              <div class='skill-card teal-border'>
+                <div class='skill-icon teal-bg'><i class='fa-brands fa-python'></i></div>
+                <div>
+                  <p class='skill-title'>Python</p>
+                </div>
+              </div>
+              <div class='skill-card red-border'>
+                <div class='skill-icon red-bg'><i class='fa-brands fa-github'></i></div>
+                <div>
+                  <p class='skill-title'>Git Hub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section id='projects' class='section-pad-md'>
+          <h2 class='section-heading'>My Latest Works</h2>
+          <div class='projects-grid'>
+            <div class='project-card'>
+              <a href="https://ppboi21.github.io/Bubble-Game/">
+                <div class='project-img-box'>
+                  <img src="Game.png" alt="Bubble Game project preview" class='project-img'>
+                </div>
+                <h3 class='project-title'>Game made using HTML,CSS & JS</h3>
+                <p class='project-subtitle'>Bubble Game</p>
+              </a>
+            </div>
+            <div class='project-card'>
+              <a href="https://ppboi21.github.io/Myntra-Clone/">
+                <div class='project-img-box'>
+                  <img src="MyntraClone.jpg" alt="Myntra Clone project preview" class='project-img'>
+                </div>
+                <h3 class='project-title'>Myntra Clone</h3>
+                <p class='project-subtitle'>Shopping Platform</p>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer id='contact' class='footer'>
+      <div class='wrapper footer-grid'>
+        <div>
+          <h3 class='footer-heading'>Let's make something amazing together.</h3>
+          <p class='footer-subheading'>Start by saying hi 👋</p>
+        </div>
+        <div>
+          <p class='footer-title'>Information</p>
+          <div class='footer-info'>
+            <p>Praveen Panigrahi</p>
+            <p>Scaler School Of Technology,</p>
+            <p>Electronic City, Bengaluru</p>
+            <p>560100</p>
+            <p>praveen.25bcs10414@sst.scaler.com</p>
+          </div>
+        </div>
+        <div>
+          <p class='footer-title'>Follow Me</p>
+          <div class='socials'>
+            <a href="https://www.linkedin.com/in/praveen-panigrahi-703915388/"><i class='fab fa-linkedin'></i></a>
+            <a href="https://x.com/PvPigrhi196719"><i class='fa-brands fa-x-twitter'></i></a>
+            <a href="https://www.instagram.com/pp_boi21"><i class='fa-brands fa-instagram'></i></a>
+            <a href="https://github.com/ppboi21"><i class='fa-brands fa-github'></i></a>
+          </div>
+        </div>
+      </div>
+      <div class='wrapper copyright'>
+        <i class='fa-regular fa-copyright'></i> Praveen Panigrahi. All Rights Reserved.
+      </div>
+    </footer>
+
+  </body>
+</html>
+
+
